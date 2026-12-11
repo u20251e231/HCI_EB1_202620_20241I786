@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TALLER ABIERTO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== ENCABEZADO (30% NEGRO) ==================== -->
+    <header class="app-header">
+      <div class="header-left">
+        <button
+          id="hamburgerBtn"
+          class="header-icon-btn"
+          type="button"
+          aria-label="Abrir menú principal"
+          aria-expanded="false"
+          aria-controls="hamburgerMenu"
+        >
+          <span class="hamburger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <a href="#buscar" class="app-brand" id="brandLink">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>TALLER ABIERTO</span>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <button
+          id="profileBtn"
+          class="profile-trigger"
+          type="button"
+          aria-label="Abrir perfil"
+          aria-expanded="false"
+          aria-controls="profileMenu"
+        >
+          <span class="profile-avatar" aria-hidden="true">U</span>
+          <span class="profile-text">Perfil</span>
+        </button>
+      </div>
+
+      <!-- Menú desplegable Hamburguesa -->
+      <aside id="hamburgerMenu" class="dropdown-panel dropdown-left" aria-label="Menú de segmentos" hidden>
+        <p class="dropdown-heading">Cambiar segmento</p>
+        <ul class="dropdown-list">
+          <li><button type="button" class="dropdown-item" data-nav="buscar">1. Buscar (Practicante)</button></li>
+          <li><button type="button" class="dropdown-item" data-nav="orientar">2. Orientar (Con experiencia)</button></li>
+          <li><button type="button" class="dropdown-item" data-nav="recomendacion">3. Recomendación (Tecnología)</button></li>
+        </ul>
+        <hr class="dropdown-sep">
+        <button type="button" id="resetAllBtn" class="btn btn-primary btn-full">
+          Restablecer asistentes IA
+        </button>
+      </aside>
+
+      <!-- Menú desplegable Perfil -->
+      <div id="profileMenu" class="dropdown-panel dropdown-right" role="region" aria-label="Perfil de usuario" hidden>
+        <p class="dropdown-heading">Usuario del Taller</p>
+        <p class="dropdown-subtext">Perfil activo: Carpintero / Aprendiz</p>
+        <hr class="dropdown-sep">
+        <label class="accessibility-toggle">
+          <input type="checkbox" id="largeTextCheck">
+          <span>Texto ampliado (HCI)</span>
+        </label>
+      </div>
+    </header>
+
+    <!-- ==================== MENÚ DE NAVEGACIÓN (30% NEGRO) ==================== -->
+    <nav class="app-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-link active" data-segment="buscar" aria-current="page">
+        Buscar
+      </button>
+      <span class="nav-divider" aria-hidden="true">|</span>
+      <button type="button" class="nav-link" data-segment="orientar">
+        Orientar
+      </button>
+      <span class="nav-divider" aria-hidden="true">|</span>
+      <button type="button" class="nav-link" data-segment="recomendacion">
+        Recomendación
+      </button>
+    </nav>
+
+    <!-- ==================== CONTENIDO PRINCIPAL (60% AZUL CLARO) ==================== -->
+    <main class="app-content">
+
+      <!-- ==================================================================
+           SEGMENTO 1: PRACTICANTE DE HERRAMIENTAS O MATERIALES (Buscar)
+           ================================================================== -->
+      <section id="buscar" class="segment-section active" aria-labelledby="title-buscar">
+        <div class="section-heading">
+          <h1 id="title-buscar" class="section-title">Taller Abierto · Practicante</h1>
+          <p class="section-subtitle">Búsqueda guiada de materiales desconocidos, acompañamiento y requisitos claros.</p>
+        </div>
+
+        <!-- Asistente IA - Segmento 1 -->
+        <article class="ui-card ai-card" data-ai-card="ia-1">
+          <div class="card-header-row">
+            <h2 class="card-title">Recomendación IA — Carpintero</h2>
+            <span class="ai-badge badge-active" data-ai-badge>Activa</span>
+          </div>
+
+          <div class="card-row">
+            <p class="row-text" data-ai-text>Sugerencia: Madera pino cepillado + lija grano 120 para práctica inicial.</p>
+            <button type="button" class="btn btn-outline" data-ai-edit>Modificar</button>
+          </div>
+
+          <div class="ai-edit-box" data-ai-editor hidden>
+            <label class="sr-only" for="input-ia-1">Modificar recomendación IA</label>
+            <input type="text" id="input-ia-1" class="ai-input">
+            <button type="button" class="btn btn-primary" data-ai-save>Guardar</button>
+            <button type="button" class="btn btn-outline" data-ai-cancel-edit>Cancelar</button>
+          </div>
+
+          <div class="card-actions-row">
+            <button type="button" class="btn btn-primary" data-ai-accept>Guardar material</button>
+            <button type="button" class="btn btn-outline" data-ai-toggle>Activar / Desactivar</button>
+            <button type="button" class="btn btn-danger-outline" data-ai-reject>Cancelar / Rechazar</button>
+          </div>
+        </article>
+
+        <!-- Funcionalidad 1: Búsqueda de materiales desconocidos -->
+        <article class="ui-card">
+          <h2 class="card-title">Buscar material desconocido</h2>
+          <div class="search-bar-row">
+            <label class="sr-only" for="materialSearch">Buscar material</label>
+            <input
+              type="text"
+              id="materialSearch"
+              class="text-input"
+              placeholder="Ej: MDF, pino, formón, adhesivo..."
+            >
+          </div>
+          <div id="materialList" class="stack-list">
+            <div class="card-row material-item" data-name="madera mdf tablero">
+              <span class="row-text"><strong>MDF 15 mm</strong> — Tablero liso para cortes limpios</span>
+              <button
+                type="button"
+                class="btn btn-primary detail-btn"
+                data-detail="MDF 15 mm: Fácil de cortar y pintar. Ideal para principiantes; usar mascarilla al lijar."
+              >
+                Ver detalle
+              </button>
+            </div>
+            <div class="card-row material-item" data-name="formón carpintero madera">
+              <span class="row-text"><strong>Formón plano</strong> — Herramienta manual de rebaje</span>
+              <button
+                type="button"
+                class="btn btn-primary detail-btn"
+                data-detail="Formón plano: Permite rebajar madera con precisión. Sujetar la pieza con prensa antes de usar."
+              >
+                Ver detalle
+              </button>
+            </div>
+          </div>
+          <p id="materialDetailBox" class="info-box" hidden></p>
+        </article>
+
+        <!-- Funcionalidad 2: Orientación y acompañamiento según perfil -->
+        <article class="ui-card">
+          <h2 class="card-title">Orientación según tu perfil</h2>
+          <div class="card-row">
+            <span class="row-text" id="guideText">Acompañamiento paso a paso para tu primera práctica de carpintería.</span>
+            <button type="button" class="btn btn-primary" id="startGuideBtn">
+              Iniciar acompañamiento
+            </button>
+          </div>
+        </article>
+
+        <!-- Funcionalidad 3: Descripción de requisitos entendible -->
+        <article class="ui-card">
+          <h2 class="card-title">Requisitos entendibles del taller</h2>
+          <div class="card-row">
+            <span class="row-text" id="reqText">1. Lentes de seguridad · 2. Cabello recogido · 3. Mesa despejada.</span>
+            <button type="button" class="btn btn-primary" id="confirmReqBtn">
+              Entendido
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================================================================
+           SEGMENTO 2: PERSONAS CON EXPERIENCIA EN MATERIALES (Orientar)
+           ================================================================== -->
+      <section id="orientar" class="segment-section" aria-labelledby="title-orientar" hidden>
+        <div class="section-heading">
+          <h1 id="title-orientar" class="section-title">Taller Abierto · Con experiencia</h1>
+          <p class="section-subtitle">Equipos disponibles en tiempo real, comparador de materiales y progreso del trabajo.</p>
+        </div>
+
+        <!-- Asistente IA - Segmento 2 -->
+        <article class="ui-card ai-card" data-ai-card="ia-2">
+          <div class="card-header-row">
+            <h2 class="card-title">Recomendación IA — Optimización de taller</h2>
+            <span class="ai-badge badge-active" data-ai-badge>Activa</span>
+          </div>
+
+          <div class="card-row">
+            <p class="row-text" data-ai-text>Sugerencia: Usar Sierra de Banco #2 (libre) para reducir 15 min de corte.</p>
+            <button type="button" class="btn btn-outline" data-ai-edit>Modificar</button>
+          </div>
+
+          <div class="ai-edit-box" data-ai-editor hidden>
+            <label class="sr-only" for="input-ia-2">Modificar recomendación IA</label>
+            <input type="text" id="input-ia-2" class="ai-input">
+            <button type="button" class="btn btn-primary" data-ai-save>Guardar</button>
+            <button type="button" class="btn btn-outline" data-ai-cancel-edit>Cancelar</button>
+          </div>
+
+          <div class="card-actions-row">
+            <button type="button" class="btn btn-primary" data-ai-accept>Guardar ajuste</button>
+            <button type="button" class="btn btn-outline" data-ai-toggle>Activar / Desactivar</button>
+            <button type="button" class="btn btn-danger-outline" data-ai-reject>Cancelar / Rechazar</button>
+          </div>
+        </article>
+
+        <!-- Funcionalidad 1: Filtros de equipos que no están ocupados -->
+        <article class="ui-card">
+          <div class="card-header-row">
+            <h2 class="card-title">Filtros de equipos disponibles</h2>
+            <button type="button" class="btn btn-primary" id="filterFreeBtn">
+              Mostrar solo libres
+            </button>
+          </div>
+          <div id="equipmentList" class="stack-list">
+            <div class="card-row equip-item" data-status="libre">
+              <span class="row-text">Sierra de Banco #2</span>
+              <span class="status-tag tag-free">Libre</span>
+            </div>
+            <div class="card-row equip-item" data-status="ocupado">
+              <span class="row-text">Taladro de Pedestal #1</span>
+              <span class="status-tag tag-busy">Ocupado</span>
+            </div>
+            <div class="card-row equip-item" data-status="libre">
+              <span class="row-text">Lijadora Orbital #3</span>
+              <span class="status-tag tag-free">Libre</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Funcionalidad 2: Comparador de materiales -->
+        <article class="ui-card">
+          <h2 class="card-title">Comparador de materiales</h2>
+          <div class="compare-controls">
+            <select id="matA" class="select-input" aria-label="Material A">
+              <option value="pino">Madera Pino</option>
+              <option value="mdf">Tablero MDF</option>
+              <option value="roble">Madera Roble</option>
+            </select>
+            <span class="vs-label">vs</span>
+            <select id="matB" class="select-input" aria-label="Material B">
+              <option value="mdf" selected>Tablero MDF</option>
+              <option value="pino">Madera Pino</option>
+              <option value="roble">Madera Roble</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="compareBtn">Comparar</button>
+          </div>
+          <p id="compareResult" class="info-box">
+            Pino (Resistencia media, ligero) vs MDF (Superficie uniforme, económico para interiores).
+          </p>
+        </article>
+
+        <!-- Funcionalidad 3: Progreso de dicho trabajo -->
+        <article class="ui-card">
+          <div class="card-header-row">
+            <h2 class="card-title">Progreso del trabajo actual</h2>
+            <span class="status-tag tag-free" id="progressPercent">50%</span>
+          </div>
+          <p class="row-text" id="progressStage">Etapa: Corte y ensamblaje de estructura.</p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressBar" style="width: 50%;"></div>
+          </div>
+          <div class="card-actions-row">
+            <button type="button" class="btn btn-primary" id="advanceWorkBtn">Avanzar +25%</button>
+            <button type="button" class="btn btn-outline" id="resetWorkBtn">Reiniciar</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================================================================
+           SEGMENTO 3: PERSONA INTERESADA EN LA TECNOLOGÍA (Recomendación)
+           ================================================================== -->
+      <section id="recomendacion" class="segment-section" aria-labelledby="title-recomendacion" hidden>
+        <div class="section-heading">
+          <h1 id="title-recomendacion" class="section-title">Taller Abierto · Tecnología</h1>
+          <p class="section-subtitle">Tutoriales didácticos, descubrimiento de sectores nuevos e instrucciones con voz clara.</p>
+        </div>
+
+        <!-- Asistente IA - Segmento 3 -->
+        <article class="ui-card ai-card" data-ai-card="ia-3">
+          <div class="card-header-row">
+            <h2 class="card-title">Recomendación IA — Ruta tecnológica</h2>
+            <span class="ai-badge badge-active" data-ai-badge>Activa</span>
+          </div>
+
+          <div class="card-row">
+            <p class="row-text" data-ai-text>Sugerencia: Explorar Impresión 3D básica con guía visual paso a paso.</p>
+            <button type="button" class="btn btn-outline" data-ai-edit>Modificar</button>
+          </div>
+
+          <div class="ai-edit-box" data-ai-editor hidden>
+            <label class="sr-only" for="input-ia-3">Modificar recomendación IA</label>
+            <input type="text" id="input-ia-3" class="ai-input">
+            <button type="button" class="btn btn-primary" data-ai-save>Guardar</button>
+            <button type="button" class="btn btn-outline" data-ai-cancel-edit>Cancelar</button>
+          </div>
+
+          <div class="card-actions-row">
+            <button type="button" class="btn btn-primary" data-ai-accept>Guardar ruta</button>
+            <button type="button" class="btn btn-outline" data-ai-toggle>Activar / Desactivar</button>
+            <button type="button" class="btn btn-danger-outline" data-ai-reject>Cancelar / Rechazar</button>
+          </div>
+        </article>
+
+        <!-- Funcionalidad 1: Tutoriales didácticos -->
+        <article class="ui-card">
+          <h2 class="card-title">Tutoriales didácticos paso a paso</h2>
+          <div class="card-row">
+            <span class="row-text" id="tutorialText">Paso 1 de 3: Enciende el equipo y verifica la base despejada.</span>
+            <button type="button" class="btn btn-primary" id="nextTutorialBtn">Siguiente paso</button>
+          </div>
+        </article>
+
+        <!-- Funcionalidad 2: Recomendación sobre sectores desconocidos -->
+        <article class="ui-card">
+          <h2 class="card-title">Sectores desconocidos recomendados</h2>
+          <div class="card-row">
+            <span class="row-text">Impresión 3D y Prototipado</span>
+            <button
+              type="button"
+              class="btn btn-primary sector-btn"
+              data-sector-info="Impresión 3D: Crea piezas plásticas capa por capa sin experiencia previa en diseño."
+            >
+              Explorar
+            </button>
+          </div>
+          <div class="card-row">
+            <span class="row-text">Corte Láser Digital</span>
+            <button
+              type="button"
+              class="btn btn-primary sector-btn"
+              data-sector-info="Corte Láser: Corta y graba madera o acrílico usando plantillas simples."
+            >
+              Explorar
+            </button>
+          </div>
+          <p id="sectorInfoBox" class="info-box" hidden></p>
+        </article>
+
+        <!-- Funcionalidad 3: Instrucciones didácticas con voz clara -->
+        <article class="ui-card">
+          <h2 class="card-title">Instrucciones didácticas con voz clara</h2>
+          <p class="row-text" id="voiceInstructionText">
+            Paso seguro: Coloca tu material en el centro de la mesa, revisa que esté firme y presiona el botón verde de inicio.
+          </p>
+          <div class="card-actions-row">
+            <button type="button" class="btn btn-primary" id="speakBtn">Escuchar con voz clara</button>
+            <button type="button" class="btn btn-outline" id="stopSpeakBtn">Detener voz</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Barra de estado del sistema (Heurística HCI #1: Visibilidad del estado) -->
+      <div id="statusBar" class="status-bar" role="status" aria-live="polite">
+        Estado: Listo · Navegando en Segmento 1 (Practicante).
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
